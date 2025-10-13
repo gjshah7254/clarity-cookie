@@ -127,13 +127,17 @@ export default function ClarityCookieBanner() {
   const handleLearnMore = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     alert(
-      'Clarity Cookie Policy:\n\n' +
-      'This site uses Microsoft Clarity to understand how you use our site.\n\n' +
-      '• Session recording and analytics\n' +
-      '• Heat maps and user behavior tracking\n' +
-      '• Helps us improve user experience\n' +
-      '• No personally identifiable information is collected\n\n' +
-      'Your choice will be remembered for this browser session.'
+      'Microsoft Clarity Cookie Policy:\n\n' +
+      'What Microsoft Clarity Does:\n' +
+      '• Records anonymous session data (page views, clicks, scrolls)\n' +
+      '• Creates heatmaps showing where users interact\n' +
+      '• Analyzes user behavior to improve website experience\n' +
+      '• Uses cookies: _clck (user ID) and _clsk (session ID)\n\n' +
+      'Your Privacy:\n' +
+      '• No personally identifiable information is collected\n' +
+      '• Data is anonymized and aggregated\n' +
+      '• Your choice is stored in sessionStorage (clears when browser closes)\n\n' +
+      'Learn more: https://clarity.microsoft.com/privacy'
     );
   };
 
@@ -151,11 +155,12 @@ export default function ClarityCookieBanner() {
     <div className="fixed bottom-0 left-0 right-0 bg-gray-100 dark:bg-gray-800 shadow-2xl z-[100] p-6 md:p-8 border-t-2 border-gray-300 dark:border-gray-700">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-lg md:text-xl font-semibold text-gray-900 dark:text-white mb-3">
-          Cookie Policy
+          Cookie Consent
         </h2>
         <p className="text-gray-700 dark:text-gray-300 mb-4 leading-relaxed">
-          We use some essential cookies to improve your experience. We&apos;d like to set analytics 
-          cookies to remember your settings and understand how you use our site to improve it.
+          We use <strong>Microsoft Clarity</strong> to understand how you interact with our website. 
+          This helps us improve your experience. Clarity uses cookies to collect session data, 
+          including page views, clicks, and scroll behavior.
         </p>
         <div className="flex flex-wrap gap-3 items-center">
           <button

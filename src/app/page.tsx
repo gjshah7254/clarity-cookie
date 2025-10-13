@@ -31,10 +31,13 @@ export default function Home() {
           <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">
             What is this?
           </h2>
-          <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
+          <p className="text-lg text-gray-700 dark:text-gray-300 mb-4 leading-relaxed">
             This is a demonstration app for testing a smart cookie consent banner that uses 
             geolocation to determine when to show the consent prompt. The banner is designed 
             to appear for users from <strong>GDPR regions</strong> (EU, UK, Switzerland, Iceland, Liechtenstein, Norway).
+          </p>
+          <p className="text-sm bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300 p-3 rounded-lg border border-yellow-300 dark:border-yellow-700 mb-6">
+            <strong>⚠️ Testing Note:</strong> Australia (🇦🇺) is temporarily included in the GDPR regions list for testing purposes.
           </p>
 
           <div className="bg-teal-50 dark:bg-teal-900/20 border-l-4 border-teal-500 p-6 mb-8 rounded-r-lg">
@@ -70,40 +73,6 @@ export default function Home() {
             <div className="text-center text-sm text-gray-600 dark:text-gray-400">
               Use the Clear Session button to reset all preferences and start fresh
             </div>
-          </div>
-        </div>
-
-        {/* Testing Instructions */}
-        <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl p-6 mb-8">
-          <h3 className="text-xl font-bold text-yellow-900 dark:text-yellow-300 mb-3">
-            🧪 How to Test
-          </h3>
-          
-          <div className="mb-4">
-            <h4 className="font-semibold text-gray-900 dark:text-gray-200 mb-2">
-              Method 1: Use the Browser Console
-            </h4>
-            <p className="text-gray-700 dark:text-gray-300 mb-2">
-              To simulate a GDPR country user and see the cookie banner, open your browser console and run:
-            </p>
-            <pre className="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto font-mono text-sm">
-{`sessionStorage.clear();
-sessionStorage.setItem('userCountryCode', 'DE'); // Germany
-location.reload();`}
-            </pre>
-            <p className="text-xs text-gray-600 dark:text-gray-400 mt-2">
-              Try other GDPR countries: FR (France), GB (UK), ES (Spain), IT (Italy), NL (Netherlands), etc.
-            </p>
-          </div>
-
-          <div className="pt-4 border-t border-yellow-200 dark:border-yellow-700">
-            <h4 className="font-semibold text-gray-900 dark:text-gray-200 mb-2">
-              Method 2: Quick Test Buttons (On Geolocation Page)
-            </h4>
-            <p className="text-gray-700 dark:text-gray-300">
-              Visit the geolocation page for quick-action buttons to simulate GDPR and non-GDPR countries
-              with one click!
-            </p>
           </div>
         </div>
 

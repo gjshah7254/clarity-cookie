@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 
 export default function GeolocationPage() {
   const [ip, setIp] = useState('Loading...');
@@ -46,12 +47,12 @@ export default function GeolocationPage() {
     <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white dark:from-gray-900 dark:to-gray-800 py-12 px-4">
       <div className="max-w-4xl mx-auto">
         <div className="mb-8">
-          <a
+          <Link
             href="/"
             className="text-blue-600 dark:text-blue-400 hover:underline font-medium"
           >
             ← Back to Home
-          </a>
+          </Link>
         </div>
 
         <h1 className="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-8 border-b-4 border-blue-500 pb-3">

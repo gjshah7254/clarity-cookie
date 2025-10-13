@@ -261,11 +261,13 @@ Responsive: Adapts to mobile/tablet/desktop
 - **Color:** Teal (#0d9488)
 - **Action:** Accept cookies, hide banner
 - **Storage:** Sets `clarityCookieChoice = 'accepted'`
+- **Clarity API:** Sends `{ analytics_storage: 'GRANTED', ad_storage: 'GRANTED' }`
 
 #### Reject Button
 - **Color:** White with gray border
 - **Action:** Reject cookies, hide banner
 - **Storage:** Sets `clarityCookieChoice = 'rejected'`
+- **Clarity API:** Sends `{ analytics_storage: 'DENIED', ad_storage: 'DENIED' }`
 
 #### Learn More Link
 - **Color:** Teal
@@ -684,13 +686,174 @@ Potential improvements:
 
 ---
 
+## Microsoft Clarity Integration
+
+### Overview
+
+This app includes full integration with [Microsoft Clarity](https://clarity.microsoft.com/) analytics with proper Consent Mode implementation.
+
+### How It Works
+
+1. **Clarity Script Loads**: Tracking script loads on every page
+2. **Consent Mode Enabled**: Clarity waits for consent signal before setting cookies
+3. **User Interacts**: User clicks "Accept" or "Reject" on the banner
+4. **Consent Signal Sent**: App communicates consent status to Clarity via API
+5. **Clarity Responds**: Sets or blocks cookies based on consent
+
+### Setup Instructions
+
+#### 1. Create Clarity Project
+
+1. Visit [https://clarity.microsoft.com/](https://clarity.microsoft.com/)
+2. Sign in with Microsoft account
+3. Create new project
+4. Get your Project ID (10-character alphanumeric)
+
+#### 2. Enable Consent Mode in Clarity
+
+1. Go to Clarity dashboard
+2. Select your project
+3. Navigate to **Settings** → **Setup**
+4. **Turn OFF** "Set cookies by default"
+5. This ensures Clarity waits for consent signal
+
+Reference: [Clarity Consent Mode Documentation](https://learn.microsoft.com/en-us/clarity/setup-and-installation/consent-mode)
+
+#### 3. Add Project ID to App
+
+Create `.env.local` file in project root:
+
+```bash
+NEXT_PUBLIC_CLARITY_PROJECT_ID=your_project_id_here
+```
+
+**Important:** Never commit `.env.local` to version control!
+
+#### 4. Restart Dev Server
+
+```bash
+npm run dev
+```
+
+### Consent API Implementation
+
+The banner component uses Microsoft's Consent API:
+
+```typescript
+// When user accepts
+window.clarity('consent', {
+  analytics_storage: 'GRANTED',
+  ad_storage: 'GRANTED'
+});
+
+// When user rejects
+window.clarity('consent', {
+  analytics_storage: 'DENIED',
+  ad_storage: 'DENIED'
+});
+```
+
+### Verification
+
+To verify consent is working correctly:
+
+1. Open browser console (F12)
+2. Navigate to Console tab
+3. Run this command:
+
+```javascript
+clarity('metadata', (d, upgrade, consent) => {
+  console.log('consentStatus:', consent);
+}, false, true, true);
+```
+
+**Expected output (After Accept):**
+```javascript
+{
+  analytics_storage: "GRANTED",
+  ad_storage: "GRANTED"
+}
+```
+
+**Expected output (After Reject):**
+```javascript
+{
+  analytics_storage: "DENIED",
+  ad_storage: "DENIED"
+}
+```
+
+### Cookie Behavior
+
+**With Consent (Accepted):**
+- ✅ `_clck` cookie is set (Clarity user ID)
+- ✅ `_clsk` cookie is set (Clarity session ID)
+- ✅ Full analytics tracking enabled
+- ✅ Session recordings captured
+- ✅ Heatmaps generated
+
+**Without Consent (Rejected):**
+- ❌ No `_clck` cookie
+- ❌ No `_clsk` cookie
+- ❌ Limited analytics (consent-free mode)
+- ❌ No session recordings
+- ❌ No heatmaps
+
+### Testing Clarity Integration
+
+1. **Set country to Australia:**
+   ```javascript
+   sessionStorage.clear();
+   sessionStorage.setItem('userCountryCode', 'AU');
+   location.reload();
+   ```
+
+2. **Click "Accept" on banner**
+
+3. **Check browser cookies:**
+   - Open DevTools → Application → Cookies
+   - Look for `_clck` and `_clsk` cookies
+
+4. **Check Clarity dashboard:**
+   - Visit your Clarity project
+   - Navigate to Dashboard
+   - Wait 2-3 minutes for data to appear
+   - Verify session is recorded
+
+### Compliance
+
+This implementation ensures:
+- ✅ **GDPR Compliant**: No tracking before consent
+- ✅ **CCPA Compliant**: Clear opt-out mechanism
+- ✅ **EEA/UK/CH Requirements**: Consent Mode enabled by default for these regions
+- ✅ **Transparent**: User knows what they're consenting to
+- ✅ **Reversible**: User choice stored in session only
+
+### Troubleshooting
+
+**Issue: Clarity not loading**
+- Check `.env.local` has correct Project ID
+- Verify Project ID is 10 characters
+- Restart dev server after adding env variable
+
+**Issue: Consent not being sent**
+- Check browser console for JavaScript errors
+- Verify `window.clarity` is defined
+- Check network tab for Clarity API calls
+
+**Issue: Cookies still being set after rejection**
+- Clear all browser cookies
+- Verify Consent Mode is enabled in Clarity dashboard
+- Check console for consent status
+
 ## License & Compliance
 
 This implementation is designed for:
-- ✅ Privacy compliance
+- ✅ Privacy compliance (GDPR, CCPA)
 - ✅ User consent management
 - ✅ Transparent data usage
 - ✅ Easy opt-out mechanism
+- ✅ Microsoft Clarity Consent Mode integration
 
 Ensure compliance with local privacy laws in your region.
 

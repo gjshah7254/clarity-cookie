@@ -6,9 +6,10 @@ A modern Next.js 15 testing application for demonstrating geolocation-based cook
 
 This application is specifically built to test and demonstrate:
 - **Geolocation detection** using Cloudflare's CDN trace endpoint
-- **Country-specific cookie consent banners** (Australia-only)
+- **Country-specific cookie consent banners** (GDPR regions only)
 - **Privacy-compliant session-based storage** for user preferences
 - **Real-time IP address and country code display**
+- **Microsoft Clarity integration** with official Consent Mode API
 
 ## ✨ Key Features
 
@@ -20,6 +21,8 @@ This application is specifically built to test and demonstrate:
 - 🛡️ **Privacy Compliant** - No tracking before consent, clear opt-out options
 - 📱 **Fully Responsive** - Works on mobile, tablet, and desktop
 - 🌙 **Dark Mode** - Full dark theme support
+- 📊 **Microsoft Clarity Integration** - Full Consent Mode API implementation
+- ✅ **GDPR/CCPA Ready** - Compliant with consent requirements for EEA, UK, and Switzerland
 
 ## 🚀 Quick Start
 
@@ -34,12 +37,21 @@ This application is specifically built to test and demonstrate:
    npm install
    ```
 
-2. **Run development server:**
+2. **Configure Microsoft Clarity (Optional):**
+   
+   Create a `.env.local` file in the root directory:
+   ```bash
+   NEXT_PUBLIC_CLARITY_PROJECT_ID=your_clarity_project_id_here
+   ```
+   
+   Get your Clarity Project ID from [https://clarity.microsoft.com/](https://clarity.microsoft.com/)
+
+3. **Run development server:**
    ```bash
    npm run dev
    ```
 
-3. **Open in browser:**
+4. **Open in browser:**
    ```
    http://localhost:3000
    ```
@@ -144,6 +156,31 @@ location.reload();
 5. Reopen and visit site
 6. Banner appears again (if AU user)
 
+### 5. Verify Microsoft Clarity Consent (If Configured)
+
+Open browser console and run:
+```javascript
+clarity('metadata', (d, upgrade, consent) => {
+  console.log('consentStatus:', consent);
+}, false, true, true);
+```
+
+Expected output after accepting:
+```javascript
+{
+  analytics_storage: "GRANTED",
+  ad_storage: "GRANTED"
+}
+```
+
+Expected output after rejecting:
+```javascript
+{
+  analytics_storage: "DENIED",
+  ad_storage: "DENIED"
+}
+```
+
 ## 🛠️ Tech Stack
 
 - **Framework:** Next.js 15.5.4
@@ -152,7 +189,67 @@ location.reload();
 - **Styling:** Tailwind CSS v4
 - **Build Tool:** Turbopack
 - **Code Quality:** ESLint + Prettier
-- **API:** Cloudflare CDN Trace (IRD endpoint)
+- **Geolocation API:** Cloudflare CDN Trace (IRD endpoint)
+- **Analytics:** Microsoft Clarity (with Consent Mode)
+
+## 📊 Microsoft Clarity Integration
+
+This app demonstrates proper integration with [Microsoft Clarity's Consent Mode](https://learn.microsoft.com/en-us/clarity/setup-and-installation/consent-mode).
+
+### How It Works
+
+1. **Clarity Script Loads**: The Clarity tracking script loads on page load
+2. **Banner Shows (AU Only)**: Cookie consent banner appears for Australian users
+3. **User Makes Choice**: User clicks "Accept" or "Reject"
+4. **Consent Signal Sent**: App sends consent status to Clarity using the Consent API:
+   - **Accept**: `{ analytics_storage: 'GRANTED', ad_storage: 'GRANTED' }`
+   - **Reject**: `{ analytics_storage: 'DENIED', ad_storage: 'DENIED' }`
+5. **Clarity Responds**: Clarity sets or doesn't set cookies based on consent
+
+### Setup Instructions
+
+1. **Create Clarity Project**:
+   - Go to [https://clarity.microsoft.com/](https://clarity.microsoft.com/)
+   - Create a new project
+   - Get your Project ID (10-character string)
+
+2. **Enable Consent Mode**:
+   - In Clarity dashboard, go to **Settings** → **Setup**
+   - Turn **OFF** cookie setting by default
+   - This ensures Clarity waits for consent signal
+
+3. **Add Project ID to App**:
+   ```bash
+   # Create .env.local file
+   echo "NEXT_PUBLIC_CLARITY_PROJECT_ID=your_project_id" > .env.local
+   ```
+
+4. **Test the Integration**:
+   - Visit `/geolocation` page
+   - Click "Set to Australia"
+   - Click "Accept" on the banner
+   - Open console and verify consent was sent
+   - Check Clarity dashboard for tracked sessions
+
+### Consent API Reference
+
+The app uses Microsoft's Consent API:
+
+```typescript
+// When user accepts
+window.clarity('consent', {
+  analytics_storage: 'GRANTED',
+  ad_storage: 'GRANTED'
+});
+
+// When user rejects
+window.clarity('consent', {
+  analytics_storage: 'DENIED',
+  ad_storage: 'DENIED'
+});
+```
+
+Reference: [Microsoft Clarity Consent Mode Documentation](https://learn.microsoft.com/en-us/clarity/setup-and-installation/consent-mode)
 
 ## 📝 Available Scripts
 

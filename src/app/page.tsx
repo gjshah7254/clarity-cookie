@@ -18,9 +18,12 @@ export default function Home() {
           <h1 className="text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-4">
             🌍 Clarity Cookie
           </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300">
-            Geolocation-Based Cookie Consent Testing App
-          </p>
+        <p className="text-xl text-gray-600 dark:text-gray-300 mb-2">
+          Geolocation-Based Cookie Consent Testing App
+        </p>
+        <p className="text-sm text-gray-500 dark:text-gray-400">
+          Featuring Microsoft Clarity integration with full Consent Mode support
+        </p>
         </div>
 
         {/* Main Card */}
@@ -31,7 +34,7 @@ export default function Home() {
           <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
             This is a demonstration app for testing a smart cookie consent banner that uses 
             geolocation to determine when to show the consent prompt. The banner is designed 
-            to only appear for users from <strong>Australia (AU)</strong>.
+            to appear for users from <strong>GDPR regions</strong> (EU, UK, Switzerland, Iceland, Liechtenstein, Norway).
           </p>
 
           <div className="bg-teal-50 dark:bg-teal-900/20 border-l-4 border-teal-500 p-6 mb-8 rounded-r-lg">
@@ -40,10 +43,11 @@ export default function Home() {
             </h3>
             <ul className="space-y-2 text-gray-700 dark:text-gray-300">
               <li>✅ Detects user&apos;s country automatically via IP address</li>
-              <li>✅ Shows cookie banner only to Australian users</li>
+              <li>✅ Shows cookie banner only to users from GDPR regions (32 countries)</li>
               <li>✅ Stores preferences in sessionStorage (session-only)</li>
               <li>✅ Privacy-compliant with clear opt-out options</li>
               <li>✅ No tracking before user consent</li>
+              <li>✅ Microsoft Clarity integration with official Consent API</li>
             </ul>
           </div>
 
@@ -80,13 +84,16 @@ export default function Home() {
               Method 1: Use the Browser Console
             </h4>
             <p className="text-gray-700 dark:text-gray-300 mb-2">
-              To simulate an Australian user and see the cookie banner, open your browser console and run:
+              To simulate a GDPR country user and see the cookie banner, open your browser console and run:
             </p>
             <pre className="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto font-mono text-sm">
 {`sessionStorage.clear();
-sessionStorage.setItem('userCountryCode', 'AU');
+sessionStorage.setItem('userCountryCode', 'DE'); // Germany
 location.reload();`}
             </pre>
+            <p className="text-xs text-gray-600 dark:text-gray-400 mt-2">
+              Try other GDPR countries: FR (France), GB (UK), ES (Spain), IT (Italy), NL (Netherlands), etc.
+            </p>
           </div>
 
           <div className="pt-4 border-t border-yellow-200 dark:border-yellow-700">
@@ -94,8 +101,8 @@ location.reload();`}
               Method 2: Quick Test Buttons (On Geolocation Page)
             </h4>
             <p className="text-gray-700 dark:text-gray-300">
-              Visit the geolocation page for quick-action buttons to simulate different countries 
-              and clear your session with one click!
+              Visit the geolocation page for quick-action buttons to simulate GDPR and non-GDPR countries
+              with one click!
             </p>
           </div>
         </div>

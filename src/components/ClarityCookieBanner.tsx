@@ -1,6 +1,20 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { GDPR_COUNTRIES } from '@/utils/constants';
+
+// Declare Microsoft Clarity types
+interface ClarityConsentData {
+  analytics_storage: 'GRANTED' | 'DENIED';
+  ad_storage: 'GRANTED' | 'DENIED';
+}
+
+// Declare Microsoft Clarity as a global function
+declare global {
+  interface Window {
+    clarity: (action: string, data?: ClarityConsentData) => void;
+  }
+}
 
 export default function ClarityCookieBanner() {
   const [showBanner, setShowBanner] = useState(false);
@@ -58,14 +72,15 @@ export default function ClarityCookieBanner() {
         }
       }
 
-      // Show banner only if user is from Australia
-      console.log('Country check - Code:', countryCode, 'Is AU?', countryCode === 'AU');
+      // Show banner only if user is from a GDPR country
+      const isGDPRCountry = GDPR_COUNTRIES.includes(countryCode as typeof GDPR_COUNTRIES[number]);
+      console.log('Country check - Code:', countryCode, 'Is GDPR country?', isGDPRCountry);
       
-      if (countryCode === 'AU') {
-        console.log('✅ User is from Australia - showing banner');
+      if (isGDPRCountry) {
+        console.log('✅ User is from GDPR region (' + countryCode + ') - showing banner');
         setShowBanner(true);
       } else {
-        console.log('❌ User is NOT from Australia (' + countryCode + ') - hiding banner');
+        console.log('❌ User is NOT from GDPR region (' + countryCode + ') - hiding banner');
         setShowBanner(false);
       }
       
@@ -80,12 +95,32 @@ export default function ClarityCookieBanner() {
   const handleAccept = () => {
     sessionStorage.setItem('clarityCookieChoice', 'accepted');
     console.log('Clarity Cookie accepted');
+    
+    // Send consent signal to Microsoft Clarity
+    if (typeof window !== 'undefined' && window.clarity) {
+      window.clarity('consent', {
+        analytics_storage: 'GRANTED',
+        ad_storage: 'GRANTED'
+      });
+      console.log('✅ Microsoft Clarity: Consent GRANTED');
+    }
+    
     setShowBanner(false);
   };
 
   const handleReject = () => {
     sessionStorage.setItem('clarityCookieChoice', 'rejected');
     console.log('Clarity Cookie rejected');
+    
+    // Send consent signal to Microsoft Clarity
+    if (typeof window !== 'undefined' && window.clarity) {
+      window.clarity('consent', {
+        analytics_storage: 'DENIED',
+        ad_storage: 'DENIED'
+      });
+      console.log('❌ Microsoft Clarity: Consent DENIED');
+    }
+    
     setShowBanner(false);
   };
 

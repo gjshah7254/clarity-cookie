@@ -19,10 +19,10 @@ export default function GeolocationPage() {
     window.location.reload();
   };
 
-  const handleSetCountry = (countryCode: string, countryName: string) => {
+  const handleSetCountry = (countryCode: string, countryName: string, isGDPR: boolean) => {
     sessionStorage.clear();
     sessionStorage.setItem('userCountryCode', countryCode);
-    alert(`✅ Country set to ${countryName} (${countryCode})!\n\nThe page will reload. ${countryCode === 'AU' ? 'Cookie banner should appear!' : 'Cookie banner will NOT appear.'}`);
+    alert(`✅ Country set to ${countryName} (${countryCode})!\n\nThe page will reload. ${isGDPR ? 'Cookie banner WILL appear (GDPR country)!' : 'Cookie banner will NOT appear (non-GDPR country).'}`);
     window.location.reload();
   };
 
@@ -106,9 +106,14 @@ export default function GeolocationPage() {
         )}
 
         <div className="mt-8 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
-          <p className="text-sm text-blue-800 dark:text-blue-300">
-            <strong>Note:</strong> The Clarity Cookie Banner below will only appear if you are browsing from Australia (AU).
-            It uses sessionStorage and will remember your choice for this browser session.
+          <p className="text-sm text-blue-800 dark:text-blue-300 mb-2">
+            <strong>Note:</strong> The Clarity Cookie Banner appears for users from <strong>GDPR regions</strong>:
+          </p>
+          <p className="text-xs text-blue-700 dark:text-blue-400">
+            🇪🇺 EU (27 countries) • 🇬🇧 United Kingdom • 🇨🇭 Switzerland • 🇮🇸 Iceland • 🇱🇮 Liechtenstein • 🇳🇴 Norway
+          </p>
+          <p className="text-sm text-blue-800 dark:text-blue-300 mt-2">
+            It uses sessionStorage and remembers your choice for this browser session.
           </p>
         </div>
 
@@ -118,37 +123,87 @@ export default function GeolocationPage() {
             🧪 Quick Testing Controls
           </h3>
           <p className="text-gray-700 dark:text-gray-300 mb-4">
-            Use these buttons to quickly test the cookie banner with different countries:
+            Test the cookie banner with GDPR and non-GDPR countries:
           </p>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
-            <button
-              onClick={() => handleSetCountry('AU', 'Australia')}
-              className="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
-            >
-              🇦🇺 Set to Australia (Show Banner)
-            </button>
-            
-            <button
-              onClick={() => handleSetCountry('NZ', 'New Zealand')}
-              className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
-            >
-              🇳🇿 Set to New Zealand (Hide Banner)
-            </button>
-            
-            <button
-              onClick={() => handleSetCountry('US', 'United States')}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
-            >
-              🇺🇸 Set to United States (Hide Banner)
-            </button>
-            
-            <button
-              onClick={() => handleSetCountry('GB', 'United Kingdom')}
-              className="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
-            >
-              🇬🇧 Set to United Kingdom (Hide Banner)
-            </button>
+          <div className="mb-4">
+            <h4 className="font-semibold text-gray-800 dark:text-gray-200 mb-2">✅ GDPR Countries (Banner WILL Show)</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <button
+                onClick={() => handleSetCountry('DE', 'Germany', true)}
+                className="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
+              >
+                🇩🇪 Germany (EU)
+              </button>
+              
+              <button
+                onClick={() => handleSetCountry('FR', 'France', true)}
+                className="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
+              >
+                🇫🇷 France (EU)
+              </button>
+              
+              <button
+                onClick={() => handleSetCountry('GB', 'United Kingdom', true)}
+                className="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
+              >
+                🇬🇧 United Kingdom
+              </button>
+              
+              <button
+                onClick={() => handleSetCountry('ES', 'Spain', true)}
+                className="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
+              >
+                🇪🇸 Spain (EU)
+              </button>
+              
+              <button
+                onClick={() => handleSetCountry('IT', 'Italy', true)}
+                className="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
+              >
+                🇮🇹 Italy (EU)
+              </button>
+              
+              <button
+                onClick={() => handleSetCountry('NL', 'Netherlands', true)}
+                className="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
+              >
+                🇳🇱 Netherlands (EU)
+              </button>
+            </div>
+          </div>
+
+          <div className="mb-4 pt-4 border-t border-purple-200 dark:border-purple-700">
+            <h4 className="font-semibold text-gray-800 dark:text-gray-200 mb-2">❌ Non-GDPR Countries (Banner Will NOT Show)</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <button
+                onClick={() => handleSetCountry('US', 'United States', false)}
+                className="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
+              >
+                🇺🇸 United States
+              </button>
+              
+              <button
+                onClick={() => handleSetCountry('AU', 'Australia', false)}
+                className="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
+              >
+                🇦🇺 Australia
+              </button>
+              
+              <button
+                onClick={() => handleSetCountry('CA', 'Canada', false)}
+                className="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
+              >
+                🇨🇦 Canada
+              </button>
+              
+              <button
+                onClick={() => handleSetCountry('NZ', 'New Zealand', false)}
+                className="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
+              >
+                🇳🇿 New Zealand
+              </button>
+            </div>
           </div>
 
           <button

@@ -45,12 +45,11 @@ export default function Home() {
               🍪 How It Works
             </h3>
             <ul className="space-y-2 text-gray-700 dark:text-gray-300">
-              <li>✅ Detects user&apos;s country automatically via IP address</li>
+              <li>✅ Detects user&apos;s country automatically via Cloudflare's CDN trace endpoint</li>
               <li>✅ Shows cookie banner only to users from GDPR regions (32 countries)</li>
-              <li>✅ Stores preferences in sessionStorage (session-only)</li>
-              <li>✅ Privacy-compliant with clear opt-out options</li>
-              <li>✅ No tracking before user consent</li>
-              <li>✅ Microsoft Clarity integration with official Consent API</li>
+              <li>✅ Stores preferences in sessionStorage (session-only). Remembers user's choice for the duration of the browser session.</li>
+              <li>✅ No tracking before user consent for GDPR regions</li>
+              <li>✅ Sends consent status to Microsoft Clarity using the Consent API</li>
             </ul>
           </div>
 

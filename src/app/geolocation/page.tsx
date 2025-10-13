@@ -109,11 +109,11 @@ export default function GeolocationPage() {
           <p className="text-sm text-blue-800 dark:text-blue-300 mb-2">
             <strong>Note:</strong> The Clarity Cookie Banner appears for users from <strong>GDPR regions</strong>:
           </p>
-          <p className="text-xs text-blue-700 dark:text-blue-400">
+          <p className="text-xs text-blue-700 dark:text-blue-400 mb-2">
             🇪🇺 EU (27 countries) • 🇬🇧 United Kingdom • 🇨🇭 Switzerland • 🇮🇸 Iceland • 🇱🇮 Liechtenstein • 🇳🇴 Norway
           </p>
-          <p className="text-sm text-blue-800 dark:text-blue-300 mt-2">
-            It uses sessionStorage and remembers your choice for this browser session.
+          <p className="text-xs bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300 p-2 rounded border border-yellow-300 dark:border-yellow-700">
+            <strong>⚠️ Testing:</strong> Australia (🇦🇺) is temporarily added to the GDPR list for testing purposes.
           </p>
         </div>
 
@@ -170,6 +170,13 @@ export default function GeolocationPage() {
               >
                 🇳🇱 Netherlands (EU)
               </button>
+              
+              <button
+                onClick={() => handleSetCountry('AU', 'Australia', true)}
+                className="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
+              >
+                🇦🇺 Australia (TESTING)
+              </button>
             </div>
           </div>
 
@@ -184,10 +191,10 @@ export default function GeolocationPage() {
               </button>
               
               <button
-                onClick={() => handleSetCountry('AU', 'Australia', false)}
+                onClick={() => handleSetCountry('NZ', 'New Zealand', false)}
                 className="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
               >
-                🇦🇺 Australia
+                🇳🇿 New Zealand
               </button>
               
               <button
@@ -198,10 +205,10 @@ export default function GeolocationPage() {
               </button>
               
               <button
-                onClick={() => handleSetCountry('NZ', 'New Zealand', false)}
+                onClick={() => handleSetCountry('JP', 'Japan', false)}
                 className="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
               >
-                🇳🇿 New Zealand
+                🇯🇵 Japan
               </button>
             </div>
           </div>

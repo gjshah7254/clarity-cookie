@@ -47,6 +47,8 @@ export const GDPR_COUNTRIES = [
   // Additional Countries with GDPR-like requirements
   'GB', // United Kingdom
   'CH', // Switzerland
+  // Temporary: Added for testing purposes
+  'AU', // Australia (FOR TESTING ONLY)
 ] as const;
 
 // SessionStorage keys

@@ -1,6 +1,6 @@
 # 🌍 Clarity Cookie - Geolocation-Based Cookie Consent
 
-A modern Next.js 15 testing application for demonstrating geolocation-based cookie consent functionality. This app showcases how to implement smart cookie banners that only appear for users from specific countries (Australia in this case).
+A modern Next.js 15 testing application for demonstrating geolocation-based cookie consent functionality. This app showcases how to implement smart cookie banners that only appear for users from GDPR regions (EU, UK, Switzerland, and EEA countries).
 
 ## 🎯 Purpose
 
@@ -14,7 +14,8 @@ This application is specifically built to test and demonstrate:
 ## ✨ Key Features
 
 - 🌍 **Automatic Geolocation Detection** - Detects user's country via IP address
-- 🍪 **Smart Cookie Banner** - Shows only to Australian users (country code: AU)
+- 🍪 **Smart Cookie Banner** - Shows only to users from GDPR regions (32 countries)
+- 🇪🇺 **GDPR Compliant** - Targets EU (27), UK, Switzerland, Iceland, Liechtenstein, Norway
 - 🔒 **Session-Based Storage** - Uses sessionStorage (clears when browser closes)
 - 🎨 **Modern UI** - Beautiful, responsive design with dark mode support
 - ⚡ **Performance Optimized** - Caches geolocation data, only fetches once per session
@@ -22,7 +23,7 @@ This application is specifically built to test and demonstrate:
 - 📱 **Fully Responsive** - Works on mobile, tablet, and desktop
 - 🌙 **Dark Mode** - Full dark theme support
 - 📊 **Microsoft Clarity Integration** - Full Consent Mode API implementation
-- ✅ **GDPR/CCPA Ready** - Compliant with consent requirements for EEA, UK, and Switzerland
+- ✅ **EEA/UK/CH Ready** - Compliant with Clarity's consent requirements
 
 ## 🚀 Quick Start
 
@@ -58,16 +59,18 @@ This application is specifically built to test and demonstrate:
 
 ### Testing the Cookie Banner
 
-By default, the cookie banner only shows for Australian users. To test it:
+By default, the cookie banner only shows for GDPR region users. To test it:
 
 1. Open your browser console (F12)
 2. Run this code:
    ```javascript
    sessionStorage.clear();
-   sessionStorage.setItem('userCountryCode', 'AU');
+   sessionStorage.setItem('userCountryCode', 'DE'); // Germany
    location.reload();
    ```
 3. The cookie banner will appear at the bottom of the page
+
+**GDPR Countries Supported:** All EU member states (27), plus UK, Switzerland, Iceland, Liechtenstein, and Norway (32 total)
 
 ## 📁 Project Structure
 
@@ -119,12 +122,16 @@ location.reload();
 
 #### Method 2: Test Different Countries
 ```javascript
-// For New Zealand
-sessionStorage.setItem('userCountryCode', 'NZ');
-location.reload();
+// GDPR Countries (banner WILL show)
+sessionStorage.setItem('userCountryCode', 'FR'); // France
+sessionStorage.setItem('userCountryCode', 'ES'); // Spain
+sessionStorage.setItem('userCountryCode', 'IT'); // Italy
+sessionStorage.setItem('userCountryCode', 'GB'); // United Kingdom
 
-// For United States
-sessionStorage.setItem('userCountryCode', 'US');
+// Non-GDPR Countries (banner will NOT show)
+sessionStorage.setItem('userCountryCode', 'US'); // United States
+sessionStorage.setItem('userCountryCode', 'CA'); // Canada
+sessionStorage.setItem('userCountryCode', 'AU'); // Australia
 location.reload();
 ```
 
@@ -313,7 +320,7 @@ For complete documentation, see:
 
 ## 🧪 Testing Scenarios
 
-### Scenario 1: Non-Australian User (Default)
+### Scenario 1: Non-GDPR User (Default)
 ```
 ✅ Expected: No banner appears
 ✅ Console shows: "User is NOT from Australia"

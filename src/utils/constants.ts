@@ -9,8 +9,45 @@ export const APP_DESCRIPTION = 'Geolocation-Based Cookie Consent Testing App';
 // Geolocation API
 export const GEOLOCATION_API_URL = 'https://www.ird.govt.nz/cdn-cgi/trace';
 
-// Target country for cookie banner
-export const TARGET_COUNTRY_CODE = 'AU'; // Australia
+// GDPR Countries (EEA + UK + Switzerland)
+// European Economic Area (EU 27 + Iceland, Liechtenstein, Norway) + UK + Switzerland
+export const GDPR_COUNTRIES = [
+  // EU Member States (27)
+  'AT', // Austria
+  'BE', // Belgium
+  'BG', // Bulgaria
+  'HR', // Croatia
+  'CY', // Cyprus
+  'CZ', // Czech Republic
+  'DK', // Denmark
+  'EE', // Estonia
+  'FI', // Finland
+  'FR', // France
+  'DE', // Germany
+  'GR', // Greece
+  'HU', // Hungary
+  'IE', // Ireland
+  'IT', // Italy
+  'LV', // Latvia
+  'LT', // Lithuania
+  'LU', // Luxembourg
+  'MT', // Malta
+  'NL', // Netherlands
+  'PL', // Poland
+  'PT', // Portugal
+  'RO', // Romania
+  'SK', // Slovakia
+  'SI', // Slovenia
+  'ES', // Spain
+  'SE', // Sweden
+  // EEA Countries (not in EU)
+  'IS', // Iceland
+  'LI', // Liechtenstein
+  'NO', // Norway
+  // Additional Countries with GDPR-like requirements
+  'GB', // United Kingdom
+  'CH', // Switzerland
+] as const;
 
 // SessionStorage keys
 export const STORAGE_KEYS = {

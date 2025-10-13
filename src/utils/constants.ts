@@ -4,15 +4,22 @@
  */
 
 export const APP_NAME = 'Clarity Cookie';
-export const APP_DESCRIPTION = 'A modern Next.js application';
+export const APP_DESCRIPTION = 'Geolocation-Based Cookie Consent Testing App';
 
-// API endpoints
-export const API_ROUTES = {
-  // Add your API routes here
+// Geolocation API
+export const GEOLOCATION_API_URL = 'https://www.ird.govt.nz/cdn-cgi/trace';
+
+// Target country for cookie banner
+export const TARGET_COUNTRY_CODE = 'AU'; // Australia
+
+// SessionStorage keys
+export const STORAGE_KEYS = {
+  COUNTRY_CODE: 'userCountryCode',
+  COOKIE_CHOICE: 'clarityCookieChoice',
 } as const;
 
 // Navigation
 export const NAV_LINKS = [
   { href: '/', label: 'Home' },
-  // Add more navigation links
+  { href: '/geolocation', label: 'Test Geolocation' },
 ] as const;

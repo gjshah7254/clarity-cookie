@@ -1,6 +1,7 @@
 {
   "name": "clarity-cookie",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "Geolocation-based cookie consent testing app built with Next.js 15, React 19, and TypeScript",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",

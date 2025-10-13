@@ -32,7 +32,7 @@ export default function Home() {
             What is this?
           </h2>
           <p className="text-lg text-gray-700 dark:text-gray-300 mb-4 leading-relaxed">
-            This is a demonstration app for testing a smart cookie consent banner that uses 
+            This is a demonstration app for testing a Microsoft Clarity cookie consent banner that uses 
             geolocation to determine when to show the consent prompt. The banner is designed 
             to appear for users from <strong>GDPR regions</strong> (EU, UK, Switzerland, Iceland, Liechtenstein, Norway).
           </p>

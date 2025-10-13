@@ -1,6 +1,15 @@
+'use client';
+
 import Link from 'next/link';
 
 export default function Home() {
+  const handleClearSession = () => {
+    if (typeof window !== 'undefined') {
+      sessionStorage.clear();
+      alert('Session storage cleared! Page will reload.');
+      window.location.reload();
+    }
+  };
   return (
     <div className="min-h-screen bg-gradient-to-br from-teal-50 via-blue-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
       <div className="max-w-4xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
@@ -47,56 +56,16 @@ export default function Home() {
               🚀 Test Geolocation & Cookie Banner
             </Link>
             
+            <button
+              onClick={handleClearSession}
+              className="block w-full bg-red-600 hover:bg-red-700 text-white text-center font-semibold py-4 px-6 rounded-lg transition-colors shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all"
+            >
+              🔄 Clear Session & Restart Testing
+            </button>
+            
             <div className="text-center text-sm text-gray-600 dark:text-gray-400">
-              Click above to see your IP address, country code, and test the banner
+              Use the Clear Session button to reset all preferences and start fresh
             </div>
-          </div>
-        </div>
-
-        {/* Features Grid */}
-        <div className="grid md:grid-cols-2 gap-6 mb-8">
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
-            <div className="text-3xl mb-3">🔍</div>
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-              Geolocation Detection
-            </h3>
-            <p className="text-gray-600 dark:text-gray-400">
-              Automatically detects your country using Cloudflare&apos;s CDN trace endpoint. 
-              Fast, reliable, and CORS-friendly.
-            </p>
-          </div>
-
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
-            <div className="text-3xl mb-3">🛡️</div>
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-              Privacy First
-            </h3>
-            <p className="text-gray-600 dark:text-gray-400">
-              Uses sessionStorage instead of localStorage. Your choice is only remembered 
-              during the current browser session.
-            </p>
-          </div>
-
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
-            <div className="text-3xl mb-3">⚡</div>
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-              Performance Optimized
-            </h3>
-            <p className="text-gray-600 dark:text-gray-400">
-              Caches geolocation data in session. API is called only once per session, 
-              no repeated requests on navigation.
-            </p>
-          </div>
-
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
-            <div className="text-3xl mb-3">🎨</div>
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-              Beautiful UI
-            </h3>
-            <p className="text-gray-600 dark:text-gray-400">
-              Modern, responsive design with dark mode support. Works seamlessly on 
-              mobile, tablet, and desktop.
-            </p>
           </div>
         </div>
 
@@ -105,40 +74,29 @@ export default function Home() {
           <h3 className="text-xl font-bold text-yellow-900 dark:text-yellow-300 mb-3">
             🧪 How to Test
           </h3>
-          <p className="text-gray-700 dark:text-gray-300 mb-4">
-            To simulate an Australian user and see the cookie banner, open your browser console and run:
-          </p>
-          <pre className="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto font-mono text-sm">
+          
+          <div className="mb-4">
+            <h4 className="font-semibold text-gray-900 dark:text-gray-200 mb-2">
+              Method 1: Use the Browser Console
+            </h4>
+            <p className="text-gray-700 dark:text-gray-300 mb-2">
+              To simulate an Australian user and see the cookie banner, open your browser console and run:
+            </p>
+            <pre className="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto font-mono text-sm">
 {`sessionStorage.clear();
 sessionStorage.setItem('userCountryCode', 'AU');
 location.reload();`}
-          </pre>
-          <p className="text-gray-600 dark:text-gray-400 mt-4 text-sm">
-            The cookie banner will appear at the bottom of the page for Australian users.
-          </p>
-        </div>
+            </pre>
+          </div>
 
-        {/* Tech Stack */}
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
-          <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
-            🛠️ Built With
-          </h3>
-          <div className="flex flex-wrap gap-3">
-            <span className="px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-full text-sm font-medium">
-              Next.js 15
-            </span>
-            <span className="px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-full text-sm font-medium">
-              React 19
-            </span>
-            <span className="px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-full text-sm font-medium">
-              TypeScript
-            </span>
-            <span className="px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-full text-sm font-medium">
-              Tailwind CSS v4
-            </span>
-            <span className="px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-full text-sm font-medium">
-              Cloudflare CDN API
-            </span>
+          <div className="pt-4 border-t border-yellow-200 dark:border-yellow-700">
+            <h4 className="font-semibold text-gray-900 dark:text-gray-200 mb-2">
+              Method 2: Quick Test Buttons (On Geolocation Page)
+            </h4>
+            <p className="text-gray-700 dark:text-gray-300">
+              Visit the geolocation page for quick-action buttons to simulate different countries 
+              and clear your session with one click!
+            </p>
           </div>
         </div>
 

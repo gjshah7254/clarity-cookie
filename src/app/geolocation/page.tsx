@@ -13,6 +13,19 @@ export default function GeolocationPage() {
     fetchGeolocationData();
   }, []);
 
+  const handleClearSession = () => {
+    sessionStorage.clear();
+    alert('✅ Session storage cleared! Page will reload.');
+    window.location.reload();
+  };
+
+  const handleSetCountry = (countryCode: string, countryName: string) => {
+    sessionStorage.clear();
+    sessionStorage.setItem('userCountryCode', countryCode);
+    alert(`✅ Country set to ${countryName} (${countryCode})!\n\nThe page will reload. ${countryCode === 'AU' ? 'Cookie banner should appear!' : 'Cookie banner will NOT appear.'}`);
+    window.location.reload();
+  };
+
   const fetchGeolocationData = async () => {
     try {
       const res = await fetch('https://www.ird.govt.nz/cdn-cgi/trace');
@@ -97,6 +110,63 @@ export default function GeolocationPage() {
             <strong>Note:</strong> The Clarity Cookie Banner below will only appear if you are browsing from Australia (AU).
             It uses sessionStorage and will remember your choice for this browser session.
           </p>
+        </div>
+
+        {/* Testing Controls */}
+        <div className="mt-8 bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 rounded-xl p-6 border-2 border-purple-200 dark:border-purple-800">
+          <h3 className="text-2xl font-bold text-purple-900 dark:text-purple-300 mb-4">
+            🧪 Quick Testing Controls
+          </h3>
+          <p className="text-gray-700 dark:text-gray-300 mb-4">
+            Use these buttons to quickly test the cookie banner with different countries:
+          </p>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+            <button
+              onClick={() => handleSetCountry('AU', 'Australia')}
+              className="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
+            >
+              🇦🇺 Set to Australia (Show Banner)
+            </button>
+            
+            <button
+              onClick={() => handleSetCountry('NZ', 'New Zealand')}
+              className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
+            >
+              🇳🇿 Set to New Zealand (Hide Banner)
+            </button>
+            
+            <button
+              onClick={() => handleSetCountry('US', 'United States')}
+              className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
+            >
+              🇺🇸 Set to United States (Hide Banner)
+            </button>
+            
+            <button
+              onClick={() => handleSetCountry('GB', 'United Kingdom')}
+              className="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
+            >
+              🇬🇧 Set to United Kingdom (Hide Banner)
+            </button>
+          </div>
+
+          <button
+            onClick={handleClearSession}
+            className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg"
+          >
+            🔄 Clear All Session Data & Restart
+          </button>
+
+          <div className="mt-4 p-3 bg-white dark:bg-gray-800 rounded-lg">
+            <p className="text-sm text-gray-600 dark:text-gray-400">
+              <strong>Current Session Data:</strong>
+            </p>
+            <div className="mt-2 font-mono text-xs text-gray-700 dark:text-gray-300">
+              <div>Country Code: <span className="text-purple-600 dark:text-purple-400">{typeof window !== 'undefined' ? sessionStorage.getItem('userCountryCode') || 'Not Set' : 'Loading...'}</span></div>
+              <div>Cookie Choice: <span className="text-purple-600 dark:text-purple-400">{typeof window !== 'undefined' ? sessionStorage.getItem('clarityCookieChoice') || 'Not Set' : 'Loading...'}</span></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

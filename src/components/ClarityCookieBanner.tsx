@@ -127,13 +127,13 @@ export default function ClarityCookieBanner() {
             onClick={handleAccept}
             className="px-6 py-3 bg-teal-600 hover:bg-teal-700 text-white font-medium rounded transition-colors"
           >
-            Accept all
+            Accept
           </button>
           <button
             onClick={handleReject}
             className="px-6 py-3 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 text-gray-900 dark:text-white font-medium rounded border-2 border-gray-300 dark:border-gray-600 transition-colors"
           >
-            Reject all
+            Reject
           </button>
           <a
             href="#"
